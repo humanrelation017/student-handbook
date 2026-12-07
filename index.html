@@ -61,9 +61,34 @@ src="images/Student_book-01.jpg">
 
 <script>
 
-let current=1;
-const total=43;
+let current = 1;
+const total = 43;
 
 function update(){
 
-let no=
+  let no = current.toString().padStart(2,"0");
+
+  document.getElementById("page").src =
+    "images/Student_book-" + no + ".jpg";
+
+  document.getElementById("pageNo").innerText =
+    current + " / " + total;
+}
+
+function nextPage(){
+  if(current < total){
+    current++;
+    update();
+  }
+}
+
+function prevPage(){
+  if(current > 1){
+    current--;
+    update();
+  }
+}
+
+update();
+
+</script>
